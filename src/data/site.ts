@@ -5,10 +5,12 @@ export const site = {
   short: 'J Squared',
   tagline: 'Graphic design studio, Leeds',
   logo: '/media/logo.png',
-  heroImage: '/media/hero.webp',
-  heroImageSmall: '/media/hero-800.webp',
-  heroImageMobile: '/media/hero-mobile.webp',
-  studioImage: '/media/studio.webp',
+  heroImage: '/media/hero-mobile.webp',
+};
+
+export const hero = {
+  title: 'Design that makes your brand impossible to ignore',
+  text: 'Brand identity, print, digital and packaging design from a Leeds studio that cares about every detail, for clients in Leeds and worldwide.',
 };
 
 export const contact = {
@@ -33,6 +35,7 @@ export const navLinks = [
   { href: '#top', label: 'Home' },
   { href: '#services', label: 'Services' },
   { href: '#about', label: 'About' },
+  { href: '#work', label: 'Work' },
   { href: '#contact', label: 'Contact' },
 ];
 
@@ -91,6 +94,16 @@ export const services: {
   },
 ];
 
+// Captions for the image gallery ("Featured work").
+export const work = [
+  { title: 'Brand identity kit', tag: 'Brand Identity', img: '/media/services/brand.webp', alt: services[0].alt },
+  { title: 'Brochure and stationery', tag: 'Print Design', img: '/media/services/print.webp', alt: services[1].alt },
+  { title: 'Campaign for web and social', tag: 'Digital Design', img: '/media/services/digital.webp', alt: services[2].alt },
+  { title: 'Report infographic poster', tag: 'Infographics', img: '/media/services/infographics.webp', alt: services[3].alt },
+  { title: 'App and dashboard screens', tag: 'UI/UX Design', img: '/media/services/uiux.webp', alt: services[4].alt },
+  { title: 'Cartons and labels', tag: 'Packaging Design', img: '/media/services/packaging.webp', alt: services[5].alt },
+];
+
 export const processSteps = [
   { n: '01', title: 'Brief', text: 'A short call or email about your brand, audience and deadline. We agree scope, budget and timing before anything is drawn.', result: 'Clear scope and quote' },
   { n: '02', title: 'Concepts', text: 'Moodboards, sketches and type ideas. You see two or three directions and we talk through what each is trying to say.', result: '2 to 3 creative directions' },
@@ -106,7 +119,9 @@ export const stats = [
 ];
 
 export const about = {
+  eyebrow: 'Welcome to J Squared',
   title: 'A Leeds studio for everyday business design',
+  subtitle: 'Designs that inspire, communicate and drive results.',
   body: [
     'We are a Leeds-based creative studio specialising in graphic design for everyday life and business. Known for creativity and attention to detail, we make designs that inspire, communicate and drive results.',
     'We meet local clients in person and work online with clients worldwide, so collaboration stays easy wherever you are.',
@@ -114,5 +129,13 @@ export const about = {
   operatingArea:
     'We currently operate in the Leeds area. Businesses outside a 20 mile radius may need to cover travel costs for in-person work. Get in touch for details.',
 };
+
+// "Why choose us" points, all drawn from how the studio already works.
+export const reasons = [
+  { icon: 'pin', title: 'Local and in person', text: 'We meet clients face to face across Leeds and within 20 miles.' },
+  { icon: 'globe', title: 'Worldwide online', text: 'Calls, proofs and handover work just as smoothly wherever you are.' },
+  { icon: 'clock', title: 'Quick replies', text: 'New enquiries usually hear back within one working day.' },
+  { icon: 'file', title: 'Print-ready files', text: 'Every format you need, checked and ready for press or screen.' },
+] as const;
 
 export const serviceOptions = [...services.map((s) => s.title), 'Not sure yet'];

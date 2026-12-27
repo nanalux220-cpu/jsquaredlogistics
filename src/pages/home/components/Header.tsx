@@ -1,14 +1,24 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { navLinks } from '@/data/site';
 import Logo from '@/components/Logo';
 
+// Transparent over the hero, then a solid charcoal bar once the page scrolls. Menu sits on the right beside "Get a quote".
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('#top');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(scrollY > 12);
+    const onScroll = () => {
+      setScrolled(scrollY > 40);
+      let current = '#top';
+      for (const l of navLinks) {
+        const el = document.querySelector(l.href);
+        if (el && el.getBoundingClientRect().top <= 120) current = l.href;
+      }
+      setActive(current);
+    };
     onScroll();
     addEventListener('scroll', onScroll, { passive: true });
     return () => removeEventListener('scroll', onScroll);
@@ -30,38 +40,32 @@ export default function Header() {
     };
   }, [open]);
 
-  const onDark = false; // header is always solid white
+  const solid = scrolled || open;
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled && !open ? 'border-b border-ink/10 bg-white shadow-[0_6px_24px_-12px_rgba(37,41,47,0.25)]' : 'border-b border-ink/10 bg-white'
-      }`}
-    >
-      <div className="container-site flex h-[72px] items-center justify-between gap-4">
-        <a href="#top" aria-label="Jsquaredlogistics home" className="shrink-0">
+    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${solid ? 'bg-ink shadow-[0_10px_30px_-15px_rgba(0,0,0,0.6)]' : 'bg-transparent'}`}>
+      <div className="container-site flex h-[72px] items-center justify-between gap-4 lg:h-[80px]">
+        <a href="#top" aria-label="Jsquaredlogistics home" className="flex h-full shrink-0 items-center">
           <Logo className="h-8 w-auto sm:h-9" />
         </a>
 
-        {/* Menu sits on the right, next to the quote button */}
-        <div className="flex items-center gap-2 lg:gap-3">
-          <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex xl:gap-1">
+        <div className="flex items-center gap-3 lg:gap-8">
+          <nav aria-label="Main" className="hidden items-center gap-7 lg:flex xl:gap-9">
             {navLinks.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className={`whitespace-nowrap rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors xl:px-4 ${onDark ? 'text-white/80 hover:bg-white/10 hover:text-white' : 'text-ink-soft hover:bg-ink/5 hover:text-ink'}`}
+                aria-current={active === l.href ? 'true' : undefined}
+                className={`relative py-2 font-display text-[14px] font-medium uppercase tracking-[0.06em] text-white transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-gold after:transition-transform hover:text-gold ${active === l.href ? 'after:scale-x-100' : 'after:scale-x-0'}`}
               >
                 {l.label}
               </a>
             ))}
           </nav>
-          <a href="#contact" className="btn-primary hidden !px-5 !py-2.5 !text-[14px] sm:inline-flex">
-            Get a quote <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          <a href="#contact" className="btn-ghost hidden !px-5 !py-2.5 sm:inline-flex">Get a quote</a>
           <button
             type="button"
-            className={`flex h-11 w-11 items-center justify-center rounded-full lg:hidden ${onDark ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5'}`}
+            className="flex h-11 w-11 items-center justify-center text-white hover:bg-white/10 lg:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -73,15 +77,13 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label="Mobile" className="container-site flex h-[calc(100svh-72px)] flex-col gap-1 overflow-y-auto pb-10 pt-4 lg:hidden">
+        <nav id="mobile-menu" aria-label="Mobile" className="container-site flex h-[calc(100svh-72px)] flex-col overflow-y-auto pb-10 pt-4 lg:hidden">
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b border-ink/10 py-4 font-display text-[28px] font-semibold tracking-[-0.02em]">
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b border-white/10 py-4 font-display text-[26px] font-medium text-white hover:text-gold">
               {l.label}
             </a>
           ))}
-          <a href="#contact" onClick={() => setOpen(false)} className="btn-primary mt-8 w-full">
-            Get a quote <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          <a href="#contact" onClick={() => setOpen(false)} className="btn-gold mt-8 w-full">Get a quote</a>
         </nav>
       )}
     </header>
