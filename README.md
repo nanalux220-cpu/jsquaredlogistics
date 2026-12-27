@@ -34,6 +34,12 @@ Always copy the exact values Vercel shows you. HTTPS is set up automatically onc
 If you use a domain other than `jsquaredlogistics.co.uk`, update it in `index.html` (canonical and `og:url`),
 `public/robots.txt` and `public/sitemap.xml`.
 
+## Cloudflare Pages
+
+The repo is also connected to Cloudflare Pages (project `jsquaredlogistics`, https://jsquaredlogistics.pages.dev).
+Settings: production branch `main`, build command `npm run build`, output directory `dist`.
+Every other branch gets its own preview link at `<branch>.jsquaredlogistics.pages.dev`.
+
 ## Editing content
 
 All text, services, images, contact details and social links live in `src/data/site.ts`.

@@ -62,30 +62,30 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="bg-ink py-20 text-white md:py-28">
-      <div className="container-site grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+    <section id="contact" className="py-20 md:py-28">
+      <div className="container-site grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div data-reveal>
-          <p className="eyebrow">Contact</p>
-          <h2 className="h-section mt-5 max-w-[14ch]">Let's design something worth sharing.</h2>
-          <p className="mt-6 max-w-[44ch] text-[17px] leading-relaxed text-white/70">
+          <p className="eyebrow">Contact us</p>
+          <h2 className="h-section mt-5 max-w-[16ch]">Request a quote for your project</h2>
+          <p className="lead mt-6 max-w-[46ch]">
             Tell us about your business and what you need. We'll reply within one working day with ideas, timings and a clear quote.
           </p>
 
-          <ul className="mt-10 space-y-3">
+          <ul className="mt-10 divide-y divide-dashed divide-ink/25 border-y border-dashed border-ink/25">
             {details.map(({ icon: Icon, label, value, href }) => (
               <li key={label}>
                 <a
                   href={href}
                   target={label === 'Studio' ? '_blank' : undefined}
                   rel={label === 'Studio' ? 'noreferrer' : undefined}
-                  className="group flex items-center gap-4 rounded-2xl border border-white/10 p-4 transition-colors hover:border-white/30 hover:bg-white/5"
+                  className="group flex items-center gap-4 py-5"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-white">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-ink text-gold transition-colors group-hover:bg-gold group-hover:text-ink">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[12px] font-semibold uppercase tracking-[0.14em] text-white/50">{label}</span>
-                    <span className="block break-words text-[16px] font-medium">{value}</span>
+                    <span className="block font-display text-[12px] font-medium uppercase tracking-[0.12em] text-ink-muted">{label}</span>
+                    <span className="block break-words font-display text-[16px] font-medium text-ink transition-colors group-hover:text-gold-dark">{value}</span>
                   </span>
                 </a>
               </li>
@@ -96,8 +96,8 @@ export default function Contact() {
             <div className="mt-8 flex gap-3">
               {socials.map((s) => (
                 <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 transition-colors hover:border-brand hover:bg-brand">
-                  <SocialGlyph name={s.icon} className="h-5 w-5" />
+                  className="flex h-10 w-10 items-center justify-center bg-ink text-white transition-colors hover:bg-gold hover:text-ink">
+                  <SocialGlyph name={s.icon} className="h-4 w-4" />
                 </a>
               ))}
             </div>
@@ -108,11 +108,12 @@ export default function Contact() {
           id="quote-form"
           onSubmit={onSubmit}
           noValidate
-          className="rounded-[28px] bg-paper p-6 text-ink shadow-2xl sm:p-8 md:p-10"
+          className="relative bg-paper-deep p-6 sm:p-8 md:p-10"
           data-reveal
         >
-          <h3 className="text-[24px] font-bold tracking-[-0.02em]">Request a quote</h3>
-          <p className="mt-1.5 text-[14px] text-ink-muted">It takes about a minute.</p>
+          <span className="absolute left-0 top-0 h-[3px] w-[75px] bg-gold" aria-hidden="true"></span>
+          <h3 className="text-[26px] font-medium">Tell us about your project</h3>
+          <p className="mt-1.5 text-[15px] text-ink-muted">It takes about a minute.</p>
 
           <input type="text" name="company_alt" className="absolute -left-[10000px] h-px w-px opacity-0" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
@@ -126,7 +127,7 @@ export default function Contact() {
               <input id="f-email" name="email" type="email" className="field-input" placeholder="you@business.co.uk" autoComplete="email" required />
             </div>
             <div>
-              <label htmlFor="f-business" className="field-label">Business <span className="font-normal text-ink-faint">(optional)</span></label>
+              <label htmlFor="f-business" className="field-label">Business <span className="normal-case tracking-normal text-ink-faint">(optional)</span></label>
               <input id="f-business" name="business" className="field-input" placeholder="Business name" autoComplete="organization" />
             </div>
             <div>
@@ -157,11 +158,11 @@ export default function Contact() {
 
           <div aria-live="polite" className="mt-4 text-[14px]">
             {status === 'ok' && (
-              <p className="flex items-center gap-2 rounded-xl bg-green-50 p-3 text-green-800">
+              <p className="flex items-center gap-2 bg-green-50 p-3 text-green-800">
                 <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" /> Thanks, your message is in. We'll reply within one working day.
               </p>
             )}
-            {status === 'error' && formError && <p className="rounded-xl bg-brand-light p-3 text-brand-dark">{formError}</p>}
+            {status === 'error' && formError && <p className="bg-brand-light p-3 text-brand-dark">{formError}</p>}
           </div>
         </form>
       </div>
